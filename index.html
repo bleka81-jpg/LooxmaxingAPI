@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>Looxmaxx API-Ready Visual Engine</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <main id="app">
+    <section class="screen active" id="landing">
+      <nav class="nav">
+        <div class="logo">LOOXMAXX</div>
+        <div class="tag">API-Ready Visual Identity Engine</div>
+      </nav>
+
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Selfie → Free Face Scan → Visual Board → Booking</p>
+          <h1>See the upgrade before you commit.</h1>
+          <p class="lead">Upload one photo. The system reads face landmarks in-browser, builds a visual upgrade board, and routes you to the next move.</p>
+          <button class="primary" onclick="go('upload')">Start Free Scan</button>
+          <p class="small">Free browser-based analysis. Paid generation can be added after validation.</p>
+        </div>
+        <div class="hero-board">
+          <div class="phone-card">
+            <div class="mock-photo"></div>
+            <div class="floating f1">Free Scan<br><b>Landmarks</b></div>
+            <div class="floating f2">Engine<br><b>Rules</b></div>
+            <div class="floating f3">Action<br><b>Book / Buy</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="upload">
+      <div class="wrap">
+        <p class="eyebrow">Step 1</p>
+        <h2>Upload your baseline photo.</h2>
+        <p class="muted">Use a front-facing photo in natural light. This demo uses a free browser-side landmark-ready flow. Production can connect MediaPipe directly.</p>
+
+        <label class="dropzone">
+          <input type="file" id="photoInput" accept="image/*" onchange="handlePhoto(event)">
+          <img id="uploadPreview" alt="">
+          <div id="dropText">
+            <strong>Choose Photo</strong>
+            <span>Front-facing, no heavy filter</span>
+          </div>
+        </label>
+
+        <h3>Choose target context</h3>
+        <div class="goal-grid">
+          <button class="choice active" onclick="setGoal(event,'corporate')">Corporate Presence</button>
+          <button class="choice" onclick="setGoal(event,'dating')">Dating Upgrade</button>
+          <button class="choice" onclick="setGoal(event,'luxury')">Luxury Aesthetic</button>
+          <button class="choice" onclick="setGoal(event,'general')">General Upgrade</button>
+        </div>
+
+        <button class="primary disabled" id="analyzeBtn" onclick="startAnalysis()">Run Free Visual Scan</button>
+      </div>
+    </section>
+
+    <section class="screen" id="analysis">
+      <div class="analysis">
+        <div class="scan">
+          <img id="scanImage" alt="">
+          <div class="scanline"></div>
+        </div>
+        <h2 id="analysisCopy">Detecting face structure.</h2>
+        <p class="muted">Free layer: browser-side landmark logic. Paid layer later: image generation after checkout.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="results">
+      <div class="result">
+        <header class="result-header">
+          <div>
+            <p class="eyebrow">Free Visual Scan</p>
+            <h1 id="resultTitle">Quiet Authority</h1>
+            <p id="resultIntro">Your best upgrade path is controlled structure: clean hair sides, controlled lift, sharper frames, deep contrast colors.</p>
+          </div>
+          <button class="secondary" onclick="go('upload')">New scan</button>
+        </header>
+
+        <section class="module">
+          <div class="module-head">
+            <h2>Face Architecture</h2>
+            <p>This MVP uses visual landmark placeholders now. The project includes MediaPipe-ready integration notes for real browser-side points.</p>
+          </div>
+          <div class="face-board">
+            <img id="faceBoardImg" alt="">
+            <canvas id="landmarkCanvas"></canvas>
+            <div class="callout c1">Face Shape<br><b id="faceShape">Soft Oval</b><span>rule-engine estimate</span></div>
+            <div class="callout c2">Hair Direction<br><b id="hairDirection">Lift + Texture</b><span>avoid flat width</span></div>
+            <div class="callout c3">Frame Logic<br><b id="frameLogic">Angular</b><span>adds definition</span></div>
+          </div>
+        </section>
+
+        <section class="module">
+          <div class="module-head">
+            <h2>Decision Engine Output</h2>
+            <p>Not generic inspiration. The system ranks options as Best, Good, and Avoid.</p>
+          </div>
+          <div class="decision-grid">
+            <div class="logic-box">
+              <h3>Parameters Used</h3>
+              <ul id="paramList">
+                <li>Goal context</li>
+                <li>Face proportion proxy</li>
+                <li>Contrast direction</li>
+                <li>Hair framing logic</li>
+                <li>Eyewear geometry</li>
+              </ul>
+            </div>
+            <div class="column best">
+              <b>BEST</b>
+              <div class="style quiff"><img id="h1"><span>Textured Lift</span></div>
+              <div class="style crop"><img id="h2"><span>Structured Crop</span></div>
+            </div>
+            <div class="column good">
+              <b>GOOD</b>
+              <div class="style sidepart"><img id="h3"><span>Side Part</span></div>
+              <div class="style taper"><img id="h4"><span>Classic Taper</span></div>
+            </div>
+            <div class="column avoid">
+              <b>AVOID</b>
+              <div class="style fringe"><img id="h5"><span>Heavy Fringe</span></div>
+              <div class="style flat"><img id="h6"><span>Long + Flat</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module light">
+          <div class="module-head">
+            <h2>Glasses Fit</h2>
+            <p>Free MVP uses CSS overlays. Production uses MediaPipe eye landmarks to position frames precisely.</p>
+          </div>
+          <div class="tryon-row">
+            <div class="tryon"><img id="g1"><div class="glasses wayfarer"></div><span>Wayfarer</span></div>
+            <div class="tryon"><img id="g2"><div class="glasses rectangle"></div><span>Rectangle</span></div>
+            <div class="tryon"><img id="g3"><div class="glasses round"></div><span>Round Thin</span></div>
+          </div>
+        </section>
+
+        <section class="module light">
+          <div class="module-head">
+            <h2>Color System</h2>
+            <p>Free MVP provides rule-based contrast direction. Paid version can add undertone refinement and product matches.</p>
+          </div>
+          <div class="palette-layout">
+            <div class="palette-card">
+              <p class="eyebrow dark">Best Palette</p>
+              <h3 id="paletteName">Deep Cool Contrast</h3>
+              <div class="swatches" id="swatches"></div>
+            </div>
+            <div class="color-tests">
+              <div class="color-tile navy"><img id="c1"><span>Navy</span></div>
+              <div class="color-tile teal"><img id="c2"><span>Teal</span></div>
+              <div class="color-tile burgundy"><img id="c3"><span>Burgundy</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module paywall">
+          <div>
+            <p class="eyebrow">Paid API Layer</p>
+            <h2>Generate realistic versions of yourself.</h2>
+            <p>After validation, this button triggers paid image generation only after Stripe checkout, keeping API costs controlled.</p>
+          </div>
+          <div class="action-buttons">
+            <button class="primary" onclick="alert('Production: Stripe checkout → Replicate/Stability/OpenAI image generation.')">Unlock AI Simulations — €14.99</button>
+            <button class="secondary" onclick="openBooking()">Find Barber Now</button>
+          </div>
+        </section>
+
+        <section class="module action">
+          <div>
+            <p class="eyebrow">Execution Layer</p>
+            <h2>Book the upgrade.</h2>
+            <p id="bookingCopy">Your next move: book a barber for a textured crop / controlled lift haircut.</p>
+          </div>
+          <div class="action-buttons">
+            <button class="primary" onclick="openBooking()">Find Barber for This Cut</button>
+            <button class="secondary" onclick="alert('Production: export barber reference card as PNG/PDF.')">Export Barber Reference</button>
+          </div>
+        </section>
+
+        <section class="module upsell">
+          <p class="eyebrow">High-Margin Pack</p>
+          <h2 id="packTitle">Corporate Presence Pack</h2>
+          <p id="packCopy">Generate 12 polished visual directions: LinkedIn, conference, boardroom, casual authority.</p>
+          <button class="primary">Unlock Pack — €34.99</button>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- MediaPipe can be added via CDN in production. See MEDIAPIPE_INTEGRATION.md -->
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
